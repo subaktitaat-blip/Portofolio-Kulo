@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taat Subakti — Portofolio DPIB & BIM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --warning: #f59e0b;
+      --radius: 16px;
+      --shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 36%),
+                  radial-gradient(circle at bottom left, rgba(34, 197, 94, 0.08), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #04101d;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        gap: 14px;
+        font-size: 0.84rem;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04111e;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      max-width: 62ch;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .featured-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .featured-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .featured-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .meta-box strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .meta-box span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 0.94rem;
+    }
+
+    /* About & Stats */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .stat-item span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* App Portfolio Cards (1 Image + Direct File Upload per App) */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ext-badge {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .app-header h3 {
+      font-size: 1.08rem;
+    }
+
+    .app-header small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Single Image Slot per App */
+    .single-image-box {
+      position: relative;
+      background: #070c17;
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .single-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .image-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 18px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .image-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .app-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .app-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Dropzone for CAD/BIM/Excel files */
+    .dropzone {
+      border: 1.5px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.6);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .dropzone p {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .dropzone span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .file-meta {
+      min-width: 0;
+    }
+
+    .file-name {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .empty-files {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    /* GitHub Guide & Contact */
+    .github-note {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: #fde68a;
+      margin-bottom: 20px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-link-item {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .contact-link-item span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .contact-link-item strong {
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 880px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .modal-box img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #050913;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-badge">TS</span>
+        <span>
+          Taat Subakti
+          <span class="brand-sub">XI DPIB 3 · SMKN 1 Bukateja</span>
+        </span>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#portfolio">Proyek & File</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Portofolio DPIB, CAD, BIM & RAB</span>
+          <h1>Taat Subakti — BIM & CAD Drafter</h1>
+          <p>
+            Siswa kelas <strong>XI DPIB 3 SMKN 1 Bukateja</strong> yang berfokus pada gambar kerja arsitektur &amp; struktur, pemodelan 3D bangunan, serta perhitungan volume dan Rencana Anggaran Biaya (RAB).
+          </p>
+          <div class="stack-pills">
+            <span class="pill">AutoCAD (.dwg)</span>
+            <span class="pill">Autodesk Revit (.rvt)</span>
+            <span class="pill">SketchUp (.skp)</span>
+            <span class="pill">Microsoft Excel (.xlsx / .xls / .csv)</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary">Kelola File &amp; Gambar Proyek</a>
+            <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="featured-card">
+          <div class="featured-tag">Proyek Unggulan</div>
+          <h3>Rumah 1 Lantai (A111) — Dokumen DED</h3>
+          <p>
+            Kelola langsung berkas proyek asli per aplikasi sekaligus tampilkan 1 gambar pratinjau utama untuk masing-masing perangkat lunak.
+          </p>
+          <div class="meta-row">
+            <div class="meta-box">
+              <strong>12 Lembar</strong>
+              <span>A101 – A112</span>
+            </div>
+            <div class="meta-box">
+              <strong>1:100</strong>
+              <span>Skala DED</span>
+            </div>
+            <div class="meta-box">
+              <strong>4 App</strong>
+              <span>DWG · RVT · SKP · XLS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tentang Saya</h2>
+            <p>Desain Pemodelan dan Informasi Bangunan (DPIB) — SMKN 1 Bukateja.</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <h3 style="margin-bottom: 10px;">Profil Singkat</h3>
+            <p style="color: var(--muted); font-size: 0.94rem;">
+              Saya adalah siswa <strong>XI DPIB 3 di SMKN 1 Bukateja</strong>. Setiap kartu aplikasi di bawah dirancang agar kamu bisa langsung mengunggah file asli (<strong>.dwg</strong>, <strong>.rvt</strong>, <strong>.skp</strong>, dan <strong>.xlsx/.xls/.csv</strong>) serta mengatur <strong>satu gambar pratinjau utama</strong> di masing-masing aplikasi.
+            </p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <strong id="totalFilesCount">0</strong>
+              <span>File Proyek Terunggah</span>
+            </div>
+            <div class="stat-item">
+              <strong>4</strong>
+              <span>Aplikasi Utama</span>
+            </div>
+            <div class="stat-item">
+              <strong>1 / App</strong>
+              <span>Gambar Pratinjau Utama</span>
+            </div>
+            <div class="stat-item">
+              <strong>XI DPIB 3</strong>
+              <span>SMKN 1 Bukateja</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Apps: 1 Image + Direct File Upload per App -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Proyek per Aplikasi (Gambar &amp; Unggah File)</h2>
+            <p>
+              Setiap aplikasi memiliki <strong>1 gambar pratinjau</strong> (bisa diganti atau dikembalikan ke gambar bawaan) dan slot <strong>unggah file asli</strong>.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetAllBtn">
+            Reset Semua ke Bawaan
+          </button>
+        </div>
+
+        <div class="github-note">
+          <strong>Catatan GitHub Pages:</strong> Halaman statis di GitHub tidak bisa menulis file ke repositori secara otomatis dari browser pengunjung. File yang kamu unggah dan gambar pengganti tersimpan otomatis di penyimpanan browser perangkat ini (<strong>IndexedDB</strong>), serta dapat diunduh kembali kapan saja. Jika ingin file juga tersedia untuk semua pengunjung di GitHub, simpan file tersebut ke folder repositori GitHub kamu.
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Kontak</h2>
+            <p>Kirim pesan langsung melalui email atau WhatsApp.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <form class="card" id="contactForm">
+            <div class="form-group">
+              <label for="senderName">Nama</label>
+              <input type="text" id="senderName" placeholder="Nama lengkap Anda" required />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Email Pengirim</label>
+              <input type="email" id="senderEmail" placeholder="nama@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Pesan</label>
+              <textarea id="senderMessage" rows="4" placeholder="Tulis pesan atau detail proyek..." required></textarea>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="submit" class="btn btn-primary">Kirim via Email</button>
+              <button type="button" class="btn btn-secondary" id="sendWaBtn">Kirim via WhatsApp</button>
+            </div>
+          </form>
+
+          <div class="card contact-links">
+            <a href="tel:087832795170" class="contact-link-item">
+              <span>WhatsApp / Telepon</span>
+              <strong>087832795170</strong>
+            </a>
+            <a href="mailto:subaktitaat@gmail.com" class="contact-link-item">
+              <span>Email Publik</span>
+              <strong>subaktitaat@gmail.com</strong>
+            </a>
+            <a href="https://www.tiktok.com/@opqrstaat" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+              <span>TikTok</span>
+              <strong>@opqrstaat</strong>
+            </a>
+            <a href="https://subaktitaat-blip.github.io/Taat-Subakti-Portofolio-/" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+              <span>GitHub Pages</span>
+              <strong>subaktitaat-blip.github.io/Taat-Subakti-Portofolio-/</strong>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Taat Subakti — XI DPIB 3 · SMKN 1 Bukateja. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Image Preview Modal -->
+  <div class="modal-backdrop" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modalTitle">Pratinjau Gambar</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeModalBtn">Tutup</button>
+      </div>
+      <img id="modalImg" src="" alt="" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function createSvgPlaceholder(title, subtitle, c1, c2) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="960" height="600" fill="url(#g)" />
+          <rect width="960" height="600" fill="url(#grid)" />
+          <rect x="44" y="44" width="872" height="512" rx="18" fill="rgba(2,6,23,0.48)" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+          <text x="84" y="245" fill="#ffffff" font-family="Arial, sans-serif" font-size="44" font-weight="700">${title}</text>
+          <text x="84" y="302" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="24">${subtitle}</text>
+          <text x="84" y="495" fill="#94a3b8" font-family="Arial, sans-serif" font-size="19">Taat Subakti · XI DPIB 3 SMKN 1 Bukateja — Klik "Ganti Gambar" untuk memasang foto/render Anda</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    const APPS = [
+      {
+        id: "autocad",
+        name: "AutoCAD",
+        badge: ".DWG",
+        accept: ".dwg",
+        role: "Gambar Kerja 2D Arsitektur & Struktur",
+        desc: "Denah, tampak 4 sisi, potongan melintang & memanjang, notasi elevasi, serta kop gambar standar proyek.",
+        defaultImage: createSvgPlaceholder("AutoCAD — Gambar Kerja 2D (.DWG)", "Denah, Tampak, Potongan & Detail Pondasi — Skala 1:100", "#0f172a", "#0369a1"),
+        defaultCaption: "Gambar Kerja 2D AutoCAD (Bawaan)"
+      },
+      {
+        id: "revit",
+        name: "Autodesk Revit",
+        badge: ".RVT",
+        accept: ".rvt",
+        role: "Pemodelan BIM Arsitektural & Struktural",
+        desc: "Model 3D terintegrasi mulai dari pondasi, kolom, ringbalk, atap, hingga penyusunan lembar kerja proyek.",
+        defaultImage: createSvgPlaceholder("Autodesk Revit — Model BIM 3D (.RVT)", "Struktur, Arsitektur & Lembar Sheet Terintegrasi", "#0f172a", "#0f766e"),
+        defaultCaption: "Model BIM Autodesk Revit (Bawaan)"
+      },
+      {
+        id: "sketchup",
+        name: "SketchUp",
+        badge: ".SKP",
+        accept: ".skp",
+        role: "Studi Massa & Visualisasi 3D",
+        desc: "Eksplorasi bentuk fasad, komposisi material dinding, bukaan pencahayaan, dan penataan lingkungan bangunan.",
+        defaultImage: createSvgPlaceholder("SketchUp — Studi Massa & 3D (.SKP)", "Fasad Bangunan, Material & Visualisasi Eksterior", "#0f172a", "#1d4ed8"),
+        defaultCaption: "Visualisasi 3D SketchUp (Bawaan)"
+      },
+      {
+        id: "excel",
+        name: "Microsoft Excel",
+        badge: ".XLSX / .XLS / .CSV",
+        accept: ".xlsx,.xls,.csv",
+        role: "Perhitungan Volume & Rencana Anggaran Biaya (RAB)",
+        desc: "Rekapitulasi volume pekerjaan galian tanah, pasangan batu kali, beton bertulang, serta estimasi biaya proyek.",
+        defaultImage: createSvgPlaceholder("Microsoft Excel — Volume & RAB", "Rekapitulasi Volume Pekerjaan & Anggaran Biaya Proyek", "#0f172a", "#15803d"),
+        defaultCaption: "Rekapitulasi Volume & RAB Excel (Bawaan)"
+      }
+    ];
+
+    const DB_NAME = "TaatPortfolioGitHubDB";
+    const DB_VERSION = 1;
+    let db = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains("images")) {
+            database.createObjectStore("images", { keyPath: "appId" });
+          }
+          if (!database.objectStoreNames.contains("files")) {
+            const store = database.createObjectStore("files", { keyPath: "id", autoIncrement: true });
+            store.createIndex("appId", "appId", { unique: false });
+          }
+        };
+        req.onsuccess = () => {
+          db = req.result;
+          resolve(db);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function getCustomImage(appId) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("images", "readonly");
+        const req = tx.objectStore("images").get(appId);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function saveCustomImage(appId, dataUrl, caption) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("images", "readwrite");
+        const req = tx.objectStore("images").put({ appId, dataUrl, caption, updatedAt: Date.now() });
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function deleteCustomImage(appId) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("images", "readwrite");
+        const req = tx.objectStore("images").delete(appId);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function getFilesByApp(appId) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readonly");
+        const index = tx.objectStore("files").index("appId");
+        const req = index.getAll(appId);
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function countAllFiles() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readonly");
+        const req = tx.objectStore("files").count();
+        req.onsuccess = () => resolve(req.result || 0);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function addFileRecord(appId, file) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readwrite");
+        const req = tx.objectStore("files").add({
+          appId,
+          name: file.name,
+          size: file.size,
+          type: file.type || "application/octet-stream",
+          blob: file,
+          uploadedAt: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })
+        });
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function deleteFileRecord(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readwrite");
+        const req = tx.objectStore("files").delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function clearAllData() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(["images", "files"], "readwrite");
+        tx.objectStore("images").clear();
+        tx.objectStore("files").clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(1024));
+      return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function isAllowedExtension(fileName, app) {
+      const lower = fileName.toLowerCase();
+      const allowed = app.accept.split(",").map((s) => s.trim().toLowerCase());
+      return allowed.some((ext) => lower.endsWith(ext));
+    }
+
+    async function renderFileList(appId) {
+      const container = document.getElementById(`files-${appId}`);
+      const files = await getFilesByApp(appId);
+      const total = await countAllFiles();
+      document.getElementById("totalFilesCount").textContent = String(total);
+
+      if (!files.length) {
+        container.innerHTML = `<div class="empty-files">Belum ada file diunggah untuk aplikasi ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      files.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+
+        const meta = document.createElement("div");
+        meta.className = "file-meta";
+        meta.innerHTML = `
+          <div class="file-name" title="${item.name}">${item.name}</div>
+          <div class="file-sub">${formatBytes(item.size)} · Diunggah ${item.uploadedAt}</div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "file-actions";
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn btn-secondary btn-sm";
+        dlBtn.textContent = "Unduh";
+        dlBtn.addEventListener("click", () => {
+          const url = URL.createObjectURL(item.blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = item.name;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger btn-sm";
+        delBtn.textContent = "Hapus";
+        delBtn.addEventListener("click", async () => {
+          await deleteFileRecord(item.id);
+          await renderFileList(appId);
+          showToast(`File "${item.name}" dihapus.`);
+        });
+
+        actions.append(dlBtn, delBtn);
+        row.append(meta, actions);
+        container.appendChild(row);
+      });
+    }
+
+    async function renderImageSlot(app) {
+      const custom = await getCustomImage(app.id);
+      const imgEl = document.getElementById(`img-${app.id}`);
+      const capEl = document.getElementById(`cap-${app.id}`);
+      const resetImgBtn = document.getElementById(`reset-img-${app.id}`);
+
+      const src = custom ? custom.dataUrl : app.defaultImage;
+      const caption = custom ? custom.caption : app.defaultCaption;
+
+      imgEl.src = src;
+      imgEl.alt = caption;
+      capEl.textContent = caption;
+      resetImgBtn.style.display = custom ? "inline-flex" : "none";
+    }
+
+    async function handleFilesUpload(app, fileList) {
+      const incoming = Array.from(fileList || []);
+      if (!incoming.length) return;
+
+      let added = 0;
+      let rejected = 0;
+
+      for (const file of incoming) {
+        if (isAllowedExtension(file.name, app)) {
+          await addFileRecord(app.id, file);
+          added += 1;
+        } else {
+          rejected += 1;
+        }
+      }
+
+      await renderFileList(app.id);
+
+      if (added > 0 && rejected === 0) {
+        showToast(`${added} file ${app.name} (${app.badge}) berhasil ditambahkan.`);
+      } else if (added > 0 && rejected > 0) {
+        showToast(`${added} file ditambahkan; ${rejected} file ditolak (format tidak sesuai ${app.badge}).`);
+      } else {
+        showToast(`Format file harus sesuai ${app.name} (${app.accept}).`);
+      }
+    }
+
+    function buildAppsUI() {
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = "";
+
+      APPS.forEach((app) => {
+        const card = document.createElement("article");
+        card.className = "app-card";
+        card.innerHTML = `
+          <div class="app-header">
+            <div class="app-title-wrap">
+              <span class="ext-badge">${app.badge}</span>
+              <div>
+                <h3>${app.name}</h3>
+                <small>${app.role}</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="single-image-box">
+            <img id="img-${app.id}" src="${app.defaultImage}" alt="${app.defaultCaption}" />
+          </div>
+
+          <div class="image-toolbar">
+            <span id="cap-${app.id}">${app.defaultCaption}</span>
+            <div class="image-actions">
+              <input type="file" id="img-input-${app.id}" accept="image/*" hidden />
+              <button type="button" class="btn btn-secondary btn-sm" id="change-img-${app.id}">Ganti Gambar</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="reset-img-${app.id}" style="display:none;">Bawaan</button>
+            </div>
+          </div>
+
+          <div class="app-body">
+            <p class="app-desc">${app.desc}</p>
+
+            <div class="dropzone" id="dropzone-${app.id}">
+              <p>Seret &amp; lepas file ${app.badge} ke sini</p>
+              <span>Format diizinkan: ${app.accept}</span>
+              <input type="file" id="file-input-${app.id}" accept="${app.accept}" multiple hidden />
+              <button type="button" class="btn btn-primary btn-sm" id="pick-file-${app.id}">Pilih File ${app.name}</button>
+            </div>
+
+            <div class="file-list" id="files-${app.id}"></div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+
+        // Image preview click -> modal
+        const imgEl = card.querySelector(`#img-${app.id}`);
+        imgEl.addEventListener("click", () => {
+          document.getElementById("modalTitle").textContent = `${app.name} — ${imgEl.alt}`;
+          document.getElementById("modalImg").src = imgEl.src;
+          document.getElementById("modalImg").alt = imgEl.alt;
+          document.getElementById("imageModal").classList.add("open");
+        });
+
+        // Change single image for this app
+        const imgInput = card.querySelector(`#img-input-${app.id}`);
+        card.querySelector(`#change-img-${app.id}`).addEventListener("click", () => imgInput.click());
+        imgInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            await saveCustomImage(app.id, reader.result, file.name);
+            await renderImageSlot(app);
+            showToast(`Gambar utama ${app.name} diperbarui.`);
+          };
+          reader.readAsDataURL(file);
+          e.target.value = "";
+        });
+
+        // Reset single image
+        card.querySelector(`#reset-img-${app.id}`).addEventListener("click", async () => {
+          await deleteCustomImage(app.id);
+          await renderImageSlot(app);
+          showToast(`Gambar ${app.name} dikembalikan ke bawaan.`);
+        });
+
+        // File upload button & drag-and-drop
+        const fileInput = card.querySelector(`#file-input-${app.id}`);
+        const dropzone = card.querySelector(`#dropzone-${app.id}`);
+
+        card.querySelector(`#pick-file-${app.id}`).addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", async (e) => {
+          await handleFilesUpload(app, e.target.files);
+          e.target.value = "";
+        });
+
+        dropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dropzone.classList.add("dragover");
+        });
+        dropzone.addEventListener("dragleave", () => {
+          dropzone.classList.remove("dragover");
+        });
+        dropzone.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("dragover");
+          await handleFilesUpload(app, e.dataTransfer.files);
+        });
+      });
+    }
+
+    // Modal controls
+    const modal = document.getElementById("imageModal");
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Reset all button
+    document.getElementById("resetAllBtn").addEventListener("click", async () => {
+      await clearAllData();
+      for (const app of APPS) {
+        await renderImageSlot(app);
+        await renderFileList(app.id);
+      }
+      showToast("Semua gambar dan file unggahan lokal telah direset.");
+    });
+
+    // Contact form
+    function buildContactText() {
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const msg = document.getElementById("senderMessage").value.trim();
+      return { name, email, msg };
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { name, email, msg } = buildContactText();
+      const subject = encodeURIComponent(`Pesan Portofolio DPIB dari ${name}`);
+      const body = encodeURIComponent(`Nama: ${name}
+Email: ${email}
+
+Pesan:
+${msg}`);
+      window.location.href = `mailto:subaktitaat@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("sendWaBtn").addEventListener("click", () => {
+      const { name, email, msg } = buildContactText();
+      if (!name || !msg) {
+        showToast("Isi nama dan pesan terlebih dahulu.");
+        return;
+      }
+      const text = encodeURIComponent(`Halo Taat Subakti, saya ${name} (${email || "-"}).
+
+${msg}`);
+      window.open(`https://wa.me/6287832795170?text=${text}`, "_blank", "noopener,noreferrer");
+    });
+
+    (async function init() {
+      buildAppsUI();
+      await openDB();
+      for (const app of APPS) {
+        await renderImageSlot(app);
+        await renderFileList(app.id);
+      }
+    })();
+  </script>
+</body>
+</html>
